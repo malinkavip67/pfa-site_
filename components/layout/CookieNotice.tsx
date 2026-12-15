@@ -1,12 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { Cookie } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import Button from "@/components/ui/Button";
 import Card from "@/components/ui/Card";
-import Typography from "@/components/ui/Typography";
 import {
   COOKIE_CONSENT_EVENT,
   COOKIE_CONSENT_STORAGE_KEY,
@@ -19,18 +16,18 @@ import { getLocaleFromPathname, localizePath } from "@/lib/i18n";
 
 const content = {
   ru: {
-    title: "Мы используем cookies",
-    text: "Cookies помогают сайту работать и улучшать качество сервиса.",
-    privacyPolicy: "Подробнее в Политике конфиденциальности.",
-    necessary: "Только необходимые",
-    analytics: "Принять",
+    title: "Конфиденциальность",
+    text: "Разрешить аналитику посещений?",
+    privacyPolicy: "Политика конфиденциальности",
+    necessary: "Не разрешать",
+    analytics: "Разрешить",
   },
   en: {
-    title: "We use cookies",
-    text: "Cookies help the website work and improve the quality of our service.",
-    privacyPolicy: "Learn more in our Privacy Policy.",
-    necessary: "Essential only",
-    analytics: "Accept",
+    title: "Privacy",
+    text: "Allow website analytics?",
+    privacyPolicy: "Privacy policy",
+    necessary: "Decline",
+    analytics: "Allow",
   },
 } as const;
 
@@ -90,23 +87,17 @@ export default function CookieNotice() {
   if (!isVisible) return null;
 
   return (
-    <div className="pointer-events-none fixed inset-x-0 bottom-0 z-[90] p-5 max-sm:p-3">
+    <div className="pointer-events-none fixed inset-x-0 bottom-0 z-[90] p-3">
       <Card
         as="div"
         role="dialog"
         aria-modal="false"
         aria-labelledby="cookie-settings-title"
-        className="pointer-events-auto mr-auto max-w-[470px] rounded-xl border-white/15 !bg-[#08111d]/95 p-4 shadow-[0_20px_70px_rgba(0,0,0,.65)] backdrop-blur-xl max-sm:p-3.5"
+        className="pointer-events-auto mr-auto w-full max-w-[360px] rounded-md border-white/15 !bg-[#08111d] p-3 shadow-[0_8px_24px_rgba(0,0,0,.45)]"
       >
-        <div className="flex items-start gap-3">
-          <div className="flex size-9 shrink-0 items-center justify-center rounded-full bg-white/8 text-slate-300">
-            <Cookie aria-hidden="true" size={18} />
-          </div>
-          <div>
-            <Typography id="cookie-settings-title" as="h2" variant="bodyLarge" className="text-base leading-6 text-white">
-              {copy.title}
-            </Typography>
-            <Typography variant="bodyMedium" className="mt-1 text-xs leading-[1.55] text-slate-300">
+        <div>
+            <h2 id="cookie-settings-title" className="text-sm font-bold text-white">{copy.title}</h2>
+            <p className="mt-1 text-xs leading-5 text-slate-200">
               {copy.text}{" "}
               <Link
                 className="font-semibold text-white underline decoration-white/35 underline-offset-4 transition-colors hover:text-pfa-accent"
@@ -114,26 +105,23 @@ export default function CookieNotice() {
               >
                 {copy.privacyPolicy}
               </Link>
-            </Typography>
-            <div className="mt-3 flex items-center gap-4 max-sm:flex-col max-sm:items-stretch max-sm:gap-2.5">
-              <Button
-                onClick={() => saveConsent(true)}
-                shape="square"
-                size="compact"
-                showIcon={false}
-                className="min-h-9 px-5 max-sm:w-full"
-              >
-                {copy.analytics}
-              </Button>
+            </p>
+            <div className="mt-2 flex flex-wrap items-center gap-2">
               <button
                 type="button"
-                className="text-left text-[11px] font-bold uppercase tracking-[.1em] text-slate-400 transition-colors hover:text-white max-sm:text-center"
+                onClick={() => saveConsent(true)}
+                className="min-h-9 rounded-sm bg-[#00b846] px-4 text-xs font-bold text-white hover:bg-[#008f37]"
+              >
+                {copy.analytics}
+              </button>
+              <button
+                type="button"
+                className="min-h-9 px-2 text-xs font-semibold text-slate-200 hover:text-white"
                 onClick={() => saveConsent(false)}
               >
                 {copy.necessary}
               </button>
             </div>
-          </div>
         </div>
       </Card>
     </div>

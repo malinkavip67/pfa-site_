@@ -51,6 +51,10 @@ export async function databaseQuery<T extends QueryResultRow>(
     const result = await postgresPool.query<T>(query, params);
     return result.rows;
   } catch (error) {
+    if (process.env.DB_QUERY_LOG === "1") {
+      const code = error && typeof error === "object" && "code" in error ? String(error.code) : "unknown";
+      console.warn(`[db-query] failed code=${code.replace(/[^A-Za-z0-9_-]/g, "").slice(0, 40)}`);
+    }
     if (!isReadOnlyQuery(query) || !isTransientConnectionError(error)) {
       throw error;
     }
