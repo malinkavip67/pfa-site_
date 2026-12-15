@@ -1,6 +1,6 @@
 import "server-only";
 import { SITE_NAME } from "@/lib/constants";
-import { databaseQuery } from "@/lib/postgres";
+import { cachedPublicQuery as databaseQuery } from "@/lib/postgres";
 export interface ResolvedSiteSettings{siteName:string;heroTitle:string;heroSubtitle:string;heroButtonText:string;heroButtonLink:string;phone:string;email:string;telegram:string;whatsapp:string;address:string;footerText:string;}
 export const DEFAULT_SITE_SETTINGS:ResolvedSiteSettings={siteName:SITE_NAME,heroTitle:"МЫ СОЗДАЁМ\nЧЕМПИОНОВ",heroSubtitle:"Премьер Футбольное Агентство — международное футбольное агентство, которое сопровождает профессиональных футболистов на каждом этапе карьеры. Мы организуем трансферы, ведём переговоры с клубами и защищаем интересы игроков.",heroButtonText:"Наши игроки",heroButtonLink:"/players",phone:"",email:"",telegram:"https://t.me/PFA_AGENCY",whatsapp:"",address:"",footerText:"Строим долгосрочные карьеры в профессиональном футболе."};
 interface Row{siteName:string|null;heroTitle:string|null;heroSubtitle:string|null;heroButtonText:string|null;heroButtonLink:string|null;phone:string|null;email:string|null;telegram:string|null;whatsapp:string|null;address:string|null;footerText:string|null;}

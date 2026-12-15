@@ -17,7 +17,7 @@ interface Props {
 
 const copy = {
   ru: {
-    label: "PFA App",
+    label: "Установить PFA",
     mobileLabel: "Установить приложение",
     ariaLabel: "Установить приложение PFA",
     iosHelp: "На iPhone нажмите «Поделиться», затем выберите «На экран Домой».",
@@ -25,7 +25,7 @@ const copy = {
     close: "Закрыть подсказку",
   },
   en: {
-    label: "PFA App",
+    label: "Install PFA",
     mobileLabel: "Install the app",
     ariaLabel: "Install the PFA app",
     iosHelp: "On iPhone, tap Share and then choose Add to Home Screen.",

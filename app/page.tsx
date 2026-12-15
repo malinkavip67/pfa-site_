@@ -16,6 +16,10 @@ import { aboutDirections } from "@/data/services";
 import { stats } from "@/data/stats";
 import { createPageMetadata } from "@/lib/metadata";
 import { getSiteSettings } from "@/lib/site-settings";
+import { getPublishedNews } from "@/data/news";
+import NewsCard from "@/components/news/NewsCard";
+import Container from "@/components/ui/Container";
+import Link from "next/link";
 
 export const metadata: Metadata = createPageMetadata({
   title: "Футбольное агентство — сопровождение карьеры игроков",
@@ -34,5 +38,6 @@ export default async function HomePage({ searchParams }: HomePageProps) {
   const players = await getPlayers();
   const leadership = await getLeadership();
   const settings = await getSiteSettings();
-  return <><Hero settings={settings} /><HeroStats stats={stats} /><About directions={aboutDirections} /><FeatureStatement /><Leadership members={leadership} /><PlayerJourney /><AudiencePaths key={initialAudience ?? "closed"} initialAudience={initialAudience} /><FeaturedPlayers players={players} /><Partners partners={partners} /><CTA /></>;
+  const news = (await getPublishedNews()).slice(0, 3);
+  return <><Hero settings={settings} /><HeroStats stats={stats} /><About directions={aboutDirections} /><FeatureStatement /><Leadership members={leadership} /><PlayerJourney /><AudiencePaths key={initialAudience ?? "closed"} initialAudience={initialAudience} /><FeaturedPlayers players={players} />{news.length > 0 && <section className="bg-[#070e18] py-20" aria-labelledby="latest-news-title"><Container><div className="flex flex-wrap items-end justify-between gap-5"><h2 id="latest-news-title" className="text-3xl font-extrabold text-white md:text-4xl">Новости агентства</h2><Link href="/news" className="font-bold text-pfa-accent hover:underline">Все новости →</Link></div><div className="mt-8 grid gap-5 md:grid-cols-3">{news.map((item) => <NewsCard key={item.id} item={item} />)}</div></Container></section>}<Partners partners={partners} /><CTA /></>;
 }

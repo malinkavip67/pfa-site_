@@ -2,6 +2,7 @@ import "server-only";
 
 import { randomUUID } from "node:crypto";
 import { Pool, type PoolClient, type QueryResultRow } from "pg";
+import { unstable_cache } from "next/cache";
 
 const rawConnectionString = process.env.DATABASE_URL;
 
@@ -43,6 +44,9 @@ export async function databaseQuery<T extends QueryResultRow>(
   query: string,
   params: unknown[] = [],
 ) {
+  if (process.env.DB_QUERY_LOG === "1") {
+    console.info(`[db-query] ${query.trim().split(/\s+/).slice(0, 3).join(" ")} at=${new Date().toISOString()}`);
+  }
   try {
     const result = await postgresPool.query<T>(query, params);
     return result.rows;
@@ -54,6 +58,16 @@ export async function databaseQuery<T extends QueryResultRow>(
     const result = await postgresPool.query<T>(query, params);
     return result.rows;
   }
+}
+
+/** Cache only successful public reads. Errors must propagate so they are not stored. */
+export async function cachedPublicQuery<T extends QueryResultRow>(query: string, params: string[] = []) {
+  if (!isReadOnlyQuery(query)) throw new Error("Only public SELECT queries may be cached.");
+  return unstable_cache(
+    async () => databaseQuery<T>(query, params),
+    ["public-postgres-v1", query, ...params],
+    { revalidate: 300 },
+  )();
 }
 
 export async function withDatabaseTransaction<T>(

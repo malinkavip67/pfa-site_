@@ -96,8 +96,8 @@ export default function Header({ siteName }: HeaderProps) {
 
   return (
     <header className={`fixed inset-x-0 top-0 z-50 grid h-[72px] grid-cols-[auto_1fr_auto] items-center border-b border-white/10 bg-[#03070d]/95 px-[clamp(1.25rem,3.5vw,3rem)] transition-[height,background-color] duration-300 ${isScrolled ? "h-16 bg-[#03070d]/98 backdrop-blur-sm" : ""}`}>
-      <Link href={localizePath("/", locale)} className="flex h-16 w-28 items-center" aria-label={locale === "ru" ? "PFA — на главную" : "PFA — home"}>
-        <Image src="/images/logo/logo-white.jpg" width={1366} height={768} sizes="112px" loading="eager" className="h-full w-full object-contain" alt={siteName ?? (locale === "ru" ? "Премьер Футбольное Агентство" : "Premier Football Agency")} />
+      <Link href={localizePath("/", locale)} className="flex h-16 w-36 items-center" aria-label={locale === "ru" ? "PFA — на главную" : "PFA — home"}>
+        <Image src="/images/logo/logo-white.jpg" width={1366} height={768} sizes="144px" loading="eager" className="h-full w-full object-contain mix-blend-screen" alt={siteName ?? (locale === "ru" ? "Премьер Футбольное Агентство" : "Premier Football Agency")} />
       </Link>
 
       <nav className="flex items-center justify-center gap-7 max-xl:gap-5 max-lg:hidden" aria-label="Основная навигация">
@@ -125,10 +125,12 @@ export default function Header({ siteName }: HeaderProps) {
         </label>
       </div>
 
+      <div className="hidden items-center justify-self-end gap-2 max-lg:flex">
+      <ApplicationButton shape="square" size="compact" showIcon={false} className="min-h-11 px-4 text-[10px]">{locale === "ru" ? "Заявка" : "Apply"}</ApplicationButton>
       <button
         ref={menuButtonRef}
         type="button"
-        className="hidden justify-self-end rounded-sm border border-white/20 p-2.5 transition-colors hover:border-pfa-accent max-lg:block"
+        className="rounded-sm border border-white/20 p-2.5 transition-colors hover:border-pfa-accent"
         onClick={() => setIsOpen(true)}
         aria-label="Открыть меню"
         aria-expanded={isOpen}
@@ -136,6 +138,7 @@ export default function Header({ siteName }: HeaderProps) {
       >
         <Menu aria-hidden="true" />
       </button>
+      </div>
 
       <AnimatePresence>
         {isOpen && (
@@ -172,6 +175,7 @@ export default function Header({ siteName }: HeaderProps) {
               ))}
             </nav>
 
+            {locale === "ru" && <Link href="/player-questionnaire" onClick={closeMenu} className="mb-4 text-base font-bold text-white underline underline-offset-4">Анкета игрока</Link>}
             <InstallAppButton locale={locale} mobile />
             <div className="flex items-center gap-4">
               <ApplicationButton shape="square" size="compact" className="flex-1" onClick={closeMenu}>{locale === "ru" ? "Оставить заявку" : "Leave an application"}</ApplicationButton>

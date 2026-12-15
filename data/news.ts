@@ -1,5 +1,5 @@
 import "server-only";
-import { databaseQuery } from "@/lib/postgres";
+import { cachedPublicQuery as databaseQuery } from "@/lib/postgres";
 import type { NewsItem } from "@/types/news";
 interface Row{id:string;title:string;slug:string;excerpt:string|null;content:string;imageUrl:string|null;publishedAt:string|null;}
 

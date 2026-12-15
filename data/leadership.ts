@@ -1,6 +1,6 @@
 import "server-only";
 
-import { databaseQuery } from "@/lib/postgres";
+import { cachedPublicQuery as databaseQuery } from "@/lib/postgres";
 import type { LeadershipMember } from "@/types/leadership";
 
 interface Row {

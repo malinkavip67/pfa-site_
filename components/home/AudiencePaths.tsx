@@ -225,9 +225,15 @@ export default function AudiencePaths({ locale = "ru", initialAudience = null }:
                   </li>
                 ))}
               </ul>
-              <ApplicationButton audience="player" variant="secondary" shape="square" size="compact" className="relative mt-4 min-h-[52px] self-start px-6 !border-white/20 !bg-black !text-white hover:!border-white hover:!bg-white hover:!text-pfa-background">
-                {copy.player.action}
-              </ApplicationButton>
+              {locale === "ru" ? (
+                <Button href="/player-questionnaire" variant="secondary" shape="square" size="compact" className="relative mt-4 min-h-[52px] self-start px-6 !border-white/20 !bg-black !text-white hover:!border-white hover:!bg-white hover:!text-pfa-background">
+                  Заполнить анкету
+                </Button>
+              ) : (
+                <ApplicationButton audience="player" variant="secondary" shape="square" size="compact" className="relative mt-4 min-h-[52px] self-start px-6 !border-white/20 !bg-black !text-white hover:!border-white hover:!bg-white hover:!text-pfa-background">
+                  {copy.player.action}
+                </ApplicationButton>
+              )}
             </Card>
           </AnimatedReveal>
 

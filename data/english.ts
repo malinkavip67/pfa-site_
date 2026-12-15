@@ -38,8 +38,8 @@ export const englishPartners: Partner[] = [
   { id: "01", name: "PIK", category: "Real estate development", logo: "/images/partners/pik.svg" },
   { id: "02", name: "Major Auto", category: "Automotive holding", logo: "/images/partners/major-auto.svg" },
   { id: "03", name: "Vkusno — i tochka", category: "Restaurant chain", logo: "/images/partners/vkusno-i-tochka.svg" },
-  { id: "04", name: "Белый слон", category: "PFA partner", logo: "/images/partners/white-elephant.jpg" },
-  { id: "05", name: "Opta by Stats Perform", category: "Sports analytics", logo: "/images/partners/opta-stats-perform.jpg" },
+  { id: "04", name: "Белый слон", category: "PFA partner" },
+  { id: "05", name: "Opta by Stats Perform", category: "Sports analytics" },
 ];
 
 export const englishNews: NewsItem[] = [

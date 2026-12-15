@@ -1,5 +1,5 @@
 import "server-only";
-import { databaseQuery } from "@/lib/postgres";
+import { cachedPublicQuery as databaseQuery } from "@/lib/postgres";
 import type { Player } from "@/types/player";
 interface Row { id:string; firstName:string; lastName:string; slug:string; birthDate:string|null; nationality:string|null; city:string|null; position:string|null; club:string|null; height:number|null; weight:number|null; preferredFoot:string|null; description:string|null; achievements:string|null; photoUrl:string|null; videoUrl:string|null; }
 function age(value:string|null){if(!value)return undefined;const date=new Date(value),today=new Date();let result=today.getUTCFullYear()-date.getUTCFullYear();if(today.getUTCMonth()<date.getUTCMonth()||(today.getUTCMonth()===date.getUTCMonth()&&today.getUTCDate()<date.getUTCDate()))result--;return result;}

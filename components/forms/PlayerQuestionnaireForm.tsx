@@ -8,9 +8,10 @@ import type { PlayerQuestionnaireRecord } from "@/types/player-questionnaire";
 const POSITIONS = ["ФРВ", "ЛВ", "ПВ", "ЦАП", "ЦП", "ЦОП", "ПФЗ", "ЛФЗ", "ЦЗ", "ВРТ"];
 const MAX_PHOTO_BYTES = 320 * 1024;
 
-interface Props { token: string; initial: Omit<PlayerQuestionnaireRecord, "id" | "token" | "linkedPlayerId">; }
+interface Props { token?: string; initial: Omit<PlayerQuestionnaireRecord, "id" | "token" | "linkedPlayerId">; }
 
 export default function PlayerQuestionnaireForm({ token, initial }: Props) {
+  const isPublicForm = !token;
   const isLocked = initial.status === "CONFIRMED";
   const [positions, setPositions] = useState(initial.positions);
   const [videoLinks, setVideoLinks] = useState(initial.videoLinks.length ? initial.videoLinks : [""]);
@@ -51,13 +52,14 @@ export default function PlayerQuestionnaireForm({ token, initial }: Props) {
     setSubmitting(true); setMessage(""); setSuccess(false);
     const values = Object.fromEntries(new FormData(event.currentTarget));
     try {
-      const response = await fetch(`/api/player-questionnaires/${encodeURIComponent(token)}`, {
+      const endpoint = token ? `/api/player-questionnaires/${encodeURIComponent(token)}` : "/api/player-questionnaires";
+      const response = await fetch(endpoint, {
         method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ ...values, positions, videoLinks, consent: values.consent === "on", photoDataUrl, photoFileName }),
       });
       const result = await response.json();
       if (!response.ok) throw new Error(result.message || "Не удалось отправить анкету.");
-      setSuccess(true); setMessage("Анкета отправлена. Сотрудник PFA проверит данные перед подтверждением.");
+      setSuccess(true); setMessage("Анкета отправлена. Сотрудник PFA проверит данные и свяжется с вами при необходимости.");
       window.scrollTo({ top: 0, behavior: "smooth" });
     } catch (error) { setMessage(error instanceof Error ? error.message : "Не удалось отправить анкету."); }
     finally { setSubmitting(false); }
@@ -67,8 +69,9 @@ export default function PlayerQuestionnaireForm({ token, initial }: Props) {
   if (success) return <StatusPanel title="Спасибо, анкета получена" text={message} />;
 
   return <form onSubmit={submit} className="mx-auto max-w-5xl pb-24">
+    <div className="hidden" aria-hidden="true"><label>Сайт<input name="website" tabIndex={-1} autoComplete="off" /></label></div>
     <div className="mb-8 bg-[#0c1726] p-5 md:flex md:items-center md:justify-between">
-      <div><p className="text-sm font-bold text-white">Заполнение анкеты</p><p className="mt-1 text-sm text-slate-400">Можно отправить повторно, пока PFA не подтвердило данные.</p></div>
+      <div><p className="text-sm font-bold text-white">Заполнение анкеты</p><p className="mt-1 text-sm text-slate-400">{isPublicForm ? "После отправки анкета сразу поступит на проверку в PFA." : "Можно отправить повторно, пока PFA не подтвердило данные."}</p></div>
       <div className="mt-4 min-w-56 md:mt-0"><div className="flex justify-between text-xs text-slate-400"><span>Готовность</span><span>{progress}%</span></div><div className="mt-2 h-1.5 bg-white/10"><div className="h-full bg-[#00b846] transition-[width]" style={{ width: `${progress}%` }} /></div></div>
     </div>
 

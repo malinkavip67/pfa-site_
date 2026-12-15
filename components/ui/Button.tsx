@@ -1,4 +1,4 @@
-import { ArrowUpRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
 
@@ -34,7 +34,7 @@ const SIZE_STYLES = {
 
 export default function Button({ children, href, variant = "primary", shape = "pill", size = "default", className = "", type = "button", disabled = false, onClick, showIcon = true }: Props) {
   const styles = `${BASE_STYLES} ${VARIANT_STYLES[variant]} ${SHAPE_STYLES[shape]} ${SIZE_STYLES[size]} ${className}`;
-  const content = <>{children}{showIcon && <ArrowUpRight aria-hidden="true" size={19} />}</>;
+  const content = <>{children}{showIcon && <ArrowRight aria-hidden="true" size={19} />}</>;
 
   if (href) {
     return <Link href={href} className={styles} onClick={onClick}>{content}</Link>;

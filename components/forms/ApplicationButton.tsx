@@ -14,6 +14,7 @@ interface Props {
   shape?: "pill" | "square";
   size?: "default" | "compact";
   className?: string;
+  showIcon?: boolean;
   onClick?: () => void;
 }
 
