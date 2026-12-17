@@ -4,7 +4,6 @@ import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion
 import Image from "next/image";
 import { useRef } from "react";
 import Button from "@/components/ui/Button";
-import ApplicationButton from "@/components/forms/ApplicationButton";
 import Container from "@/components/ui/Container";
 import Typography from "@/components/ui/Typography";
 import { localizePath, type Locale } from "@/lib/i18n";
@@ -53,7 +52,7 @@ export default function Hero({ locale = "ru", settings }: Props) {
           </div>
 
           <div className="mt-8 flex flex-wrap gap-4 max-sm:grid max-sm:grid-cols-1">
-            <ApplicationButton shape="square" size="compact">{locale === "ru" ? "Оставить заявку" : "Leave an application"}</ApplicationButton>
+            <Button href={locale === "ru" ? "/player-questionnaire" : "/en?application=player"} shape="square" size="compact">{locale === "ru" ? "Заполнить анкету футболиста" : "Leave an application"}</Button>
             <Button href={localizePath("/players", locale)} variant="secondary" shape="square" size="compact">{locale === "ru" ? "Наши игроки" : "Our players"}</Button>
           </div>
         </div>

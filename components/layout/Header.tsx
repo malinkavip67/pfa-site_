@@ -95,7 +95,7 @@ export default function Header({ siteName }: HeaderProps) {
   const alternateHref = localizePath("/", alternateLocale);
 
   return (
-    <header className={`fixed inset-x-0 top-0 z-50 grid h-[72px] grid-cols-[auto_1fr_auto] items-center border-b border-white/10 bg-[#03070d]/95 px-[clamp(1.25rem,3.5vw,3rem)] transition-[height,background-color] duration-300 ${isScrolled ? "h-16 bg-[#03070d]/98 backdrop-blur-sm" : ""}`}>
+    <header className={`fixed inset-x-0 top-0 z-50 grid h-[72px] grid-cols-[auto_1fr_auto] items-center border-b border-white/10 bg-[#03070d]/95 px-[clamp(1.25rem,3.5vw,3rem)] transition-[height,background-color] duration-300 ${isScrolled ? "h-16 bg-[#03070d]/98" : ""}`}>
       <Link href={localizePath("/", locale)} className="flex h-16 w-36 items-center" aria-label={locale === "ru" ? "PFA — на главную" : "PFA — home"}>
         <Image src="/images/logo/logo-white.jpg" width={1366} height={768} sizes="144px" loading="eager" className="h-full w-full object-contain mix-blend-screen" alt={siteName ?? (locale === "ru" ? "Премьер Футбольное Агентство" : "Premier Football Agency")} />
       </Link>
@@ -161,21 +161,21 @@ export default function Header({ siteName }: HeaderProps) {
               </button>
             </div>
 
-            <nav className="flex flex-1 flex-col justify-center gap-2 py-8" aria-label="Мобильная навигация">
+            <nav className="flex flex-1 flex-col justify-center gap-1 py-5" aria-label="Мобильная навигация">
               {NAVIGATION.map((item) => (
                 <Link
                   key={item.href}
                   href={localizePath(item.href, locale)}
                   aria-current={isCurrentPage(item.href) ? "page" : undefined}
                   onClick={closeMenu}
-                  className="font-display text-[clamp(2.8rem,13vw,5.5rem)] uppercase leading-[.92] transition-colors hover:text-pfa-accent aria-[current=page]:text-pfa-accent"
+                  className="py-2 text-[clamp(1.1rem,3vw,1.4rem)] font-bold leading-tight text-white transition-colors hover:text-pfa-accent aria-[current=page]:text-pfa-accent"
                 >
                   {NAVIGATION_LABELS[locale][item.href]}
                 </Link>
               ))}
             </nav>
 
-            {locale === "ru" && <Link href="/player-questionnaire" onClick={closeMenu} className="mb-4 text-base font-bold text-white underline underline-offset-4">Анкета игрока</Link>}
+            {locale === "ru" && <Link href="/player-questionnaire" onClick={closeMenu} className="mb-4 flex min-h-12 items-center justify-center bg-[#00b846] px-4 text-sm font-bold text-white hover:bg-[#008f37]">Заполнить анкету футболиста</Link>}
             <InstallAppButton locale={locale} mobile />
             <div className="flex items-center gap-4">
               <ApplicationButton shape="square" size="compact" className="flex-1" onClick={closeMenu}>{locale === "ru" ? "Оставить заявку" : "Leave an application"}</ApplicationButton>
